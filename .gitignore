@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Pesos de modelos (grandes demais para o git)
+models/checkpoints/*
+!models/checkpoints/.gitkeep
+
+# Dados e saídas
+data/raw/*
+data/interim/*
+data/processed/*
+outputs/*
+!data/**/.gitkeep
+!outputs/.gitkeep
+
+# IDE / SO
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store

@@ -1,0 +1,12 @@
+# Para GPU (CUDA), instale o torch antes seguindo https://pytorch.org/get-started/locally/
+torch>=2.1
+numpy
+pillow
+scipy
+pyyaml
+gdown
+
+# desenvolvimento
+pytest
+jupyter
+matplotlib

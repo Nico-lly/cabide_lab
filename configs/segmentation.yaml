@@ -1,0 +1,39 @@
+# Configuração do segmentador de roupas (U^2-Net cloth segmentation)
+# Caminhos relativos são resolvidos a partir da raiz do projeto.
+
+model:
+  name: u2net_cloth_seg
+  weights_path: models/checkpoints/cloth_segm_u2net_latest.pth
+  # Google Drive ID do checkpoint pré-treinado (levindabhi/cloth-segmentation)
+  weights_gdrive_id: 1mhF3yqd7R-Uje092eypktNl-RoZNuiCJ
+  # Mirror (terceiro) no Hugging Face, usado se o Google Drive falhar
+  weights_fallback_url: https://huggingface.co/maiti/cloth-segmentation/resolve/main/cloth_segm_u2net_latest.pth
+  weights_sha256: f71fad2bc11789a996acc507d1a5a1602ae0edefc2b9aba1cd198be5cc9c1a44
+  in_channels: 3
+  num_classes: 4
+  device: auto            # auto | cuda | cpu
+
+preprocessing:
+  input_size: 768         # o modelo foi treinado em 768x768
+  mean: [0.5, 0.5, 0.5]
+  std: [0.5, 0.5, 0.5]
+
+# Classes de saída do modelo (índice -> rótulo)
+classes:
+  0: background
+  1: upper_body           # camisetas, blusas, jaquetas...
+  2: lower_body           # calças, saias, shorts...
+  3: full_body            # vestidos, macacões...
+
+postprocessing:
+  min_area_ratio: 0.005   # descarta peças com área < 0,5% da imagem
+  keep_largest_component: true   # remove "ilhas" pequenas de ruído por classe
+  min_component_ratio: 0.1       # mantém componentes >= 10% do maior (se keep_largest_component)
+  crop_padding: 10        # pixels de margem ao recortar a peça
+  crop_to_bbox: true      # recorta só a região da peça (false = imagem inteira com alpha)
+
+output:
+  dir: data/processed
+  save_masks: true
+  save_overlay: true
+  save_metadata: true
