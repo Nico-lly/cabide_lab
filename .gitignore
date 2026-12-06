@@ -15,7 +15,7 @@ models/checkpoints/*
 data/raw/*
 data/interim/*
 data/processed/*
-data/png_samples/*
+data/jpg_samples/*
 data/jpeg_samples/*
 outputs/*
 !data/**/.gitkeep

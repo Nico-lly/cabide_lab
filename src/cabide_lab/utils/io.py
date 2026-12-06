@@ -12,4 +12,6 @@ def list_images(path: str | Path) -> list[Path]:
     p = Path(path)
     if p.is_file():
         return [p]
+    if not p.is_dir():
+        raise FileNotFoundError(f"Arquivo ou pasta não encontrado: {p.resolve()}")
     return sorted(f for f in p.iterdir() if f.suffix.lower() in IMAGE_EXTENSIONS)
